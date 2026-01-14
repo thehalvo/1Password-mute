@@ -27,7 +27,6 @@ Add the following to your `~/.hammerspoon/init.lua` file:
 
 ```lua
 -- Block 1Password 7 subscription nag popup
--- https://github.com/YOUR_USERNAME/1password7-nag-blocker
 hs.window.filter.new('1Password 7')
   :subscribe(hs.window.filter.windowCreated, function(window)
     hs.timer.doAfter(0.2, function()
@@ -56,26 +55,6 @@ Then reload your Hammerspoon config:
 3. Checks if the window title is empty or "1Password 7" (the nag popup's title)
 4. Verifies the window is smaller than 800x600 pixels (to avoid closing the main app window)
 5. Closes the popup and shows a notification
-
-### Customization
-
-If the popup still appears, you may need to adjust the size threshold. Check the popup's actual dimensions:
-
-```lua
--- Debug: print window info for all 1Password 7 windows
-hs.window.filter.new('1Password 7')
-  :subscribe(hs.window.filter.windowCreated, function(window)
-    hs.timer.doAfter(0.2, function()
-      if window then
-        local size = window:size()
-        local title = window:title()
-        print(string.format("1Password window - Title: '%s', Size: %dx%d", title, size.w, size.h))
-      end
-    end)
-  end)
-```
-
-Open the Hammerspoon console (click menubar → Console) to see the output.
 
 ## What Didn't Work
 
